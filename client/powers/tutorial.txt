@@ -1,0 +1,16 @@
+Para crear poderes tienes que crear un evento y llamarlo de la siguiente forma:
+
+"qb-powers:client:activatePower_" y luego del _ la id que tiene este poder en la config. 
+
+Por ejemplo para la vision infrarroja sería: qb-powers:client:activatePower_vision_infraroja
+
+Debes seguir el mismo formato para todos los poderes, inclusive si es de tipo visual
+
+
+
+
+
+Para los poderes activos la recomendacion es:
+-- Aplicar los efectos, poner un wait de la duracion que se quiere que tenga y luego quitarlos
+
+Para los poderes pasivos, el evento debe terminarse tras un segundo ya que se volverá a ejecutar automaticamente si el poder sigue en la ranura

@@ -1,0 +1,636 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+@keyframes fadeScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fadeScaleIn {
+  animation: fadeScaleIn 1.5s ease forwards;
+}
+
+
+
+.unselectable {
+    user-select: none;
+    -moz-user-select: none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+    -o-user-select: none;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+     font-family: "Bebas Neue", sans-serif;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+#powersUI {
+  width: 80%;
+  height: 80%;
+  background-color: rgba(115, 115, 115, 0);
+  border: 2px solid black;
+  background-image: url("https://cdn.discordapp.com/attachments/1206235161851731978/1218962374808309840/bg.png?ex=6609922d&is=65f71d2d&hm=b9a4d6242d804fd82d53ef5c6472bec13704585c157ab9b6631ef85486c6c6fc&");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.powersTitleA {
+    width: 10%;
+    height: 6%;
+    position: relative; /* Agregamos esta línea para cambiar la posición */
+    top: 8%;
+    left: 4%;
+    font-size: 2.5em;
+    /*font-weight: bold;*/
+    color: rgb(255, 196, 0);
+    transition: color 0.3s, text-shadow 0.3s, letter-spacing 0.3s; /* Transición suave durante 0.4 segundos */
+}
+
+.powersTitleA:hover {
+    color: rgb(255, 255, 255); /* Cambia el color del texto al pasar el ratón por encima */
+    text-shadow: 0 0 7px rgba(255, 0, 255, 0.664); /* Agrega una sombra al texto al pasar el ratón por encima */
+    letter-spacing: 0.1em; /* Cambia el espaciado de letras al pasar el ratón por encima */
+}
+
+.powersTitleP {
+    width: 10%;
+    height: 6%;
+    position: relative; /* Agregamos esta línea para cambiar la posición */
+    top: 3%;
+    left: 4%;
+    font-size: 2.5em;
+    /*font-weight: bold;*/
+    color: rgb(255, 196, 0);
+    transition: color 0.3s, text-shadow 0.3s, letter-spacing 0.3s; 
+}
+
+.powersTitleP:hover {
+      color: rgb(255, 255, 255); /* Cambia el color del texto al pasar el ratón por encima */
+    text-shadow: 0 0 7px rgba(255, 0, 255, 0.664); /* Agrega una sombra al texto al pasar el ratón por encima */
+    letter-spacing: 0.1em; /* Cambia el espaciado de letras al pasar el ratón por encima */
+}
+
+.powersTitleE {
+    width: 10%;
+    height: 6%;
+    position: relative; /* Agregamos esta línea para cambiar la posición */
+    top: -2%;
+    left: 4%;
+    font-size: 2.5em;
+    /*font-weight: bold;*/
+    color: rgb(255, 196, 0);
+    transition: color 0.3s, text-shadow 0.3s, letter-spacing 0.3s; 
+}
+
+.powersTitleE:hover {
+     color: rgb(255, 255, 255); /* Cambia el color del texto al pasar el ratón por encima */
+    text-shadow: 0 0 7px rgba(255, 0, 255, 0.664); /* Agrega una sombra al texto al pasar el ratón por encima */
+    letter-spacing: 0.1em; /* Cambia el espaciado de letras al pasar el ratón por encima */
+}
+    
+.powersList {
+  display: none; /* Safari and Chrome */
+  margin-top: 20px;
+  margin-left: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Defines 3 columns with equal size */
+  grid-gap: -10px;  
+    
+}
+
+.power {  /* ni puta idea */
+    min-width: 20%;
+    width: 20%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 5px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    z-index: 1000;
+}
+
+.selectedPower {  /* poder seleccionado para usar*/
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Make the background autosize to the container */
+    background-size: cover;
+    /* Center the background */
+    background-position: center;
+    /* Make the background not repeat */
+    background-repeat: no-repeat;
+}
+
+
+.prev-btn {
+    /* Elimina el texto del botón */
+    font-size: 0;
+    width: 30px; /* Ajusta el ancho según sea necesario */
+    height: 30px; /* Ajusta la altura según sea necesario */
+    position: relative;
+    left: 1.0%;
+    cursor: pointer;
+}
+
+.next-btn {
+    /* Elimina el texto del botón */
+    font-size: 0;
+    width: 30px; /* Ajusta el ancho según sea necesario */
+    height: 30px; /* Ajusta la altura según sea necesario */
+    position: relative;
+    left: 51.0%;
+    cursor: pointer;
+}
+
+.prev-btn,
+.next-btn {
+    background: none; /* Elimina el fondo */
+    border: none; /* Elimina el borde */
+    padding: 0; /* Elimina cualquier relleno */
+}
+
+.prev-btn i,
+.next-btn i {
+    color: #ffc400; /* Cambia el color del icono si es necesario */
+    font-size: 40px; /* Ajusta el tamaño del icono según sea necesario */
+    transition: color 0.3s, box-shadow 0.3s; /* Agrega una transición suave */
+}
+
+.prev-btn:hover i,
+.next-btn:hover i {
+    color: #ff00ea; /* Cambia el color del icono cuando el cursor está encima */
+    text-shadow: 2px 2px 5px rgba(255, 0, 242, 0.5);
+}
+
+#levelInfoContainer {
+   position: absolute;
+   width: 34%;
+   height: 15%;
+   /*background-color: rgba(0, 255, 255, 0.501); */
+   left: 55%;
+   top: 16%;
+}
+
+ #schoolTitle { 
+    margin-left: 133px;
+    font-size: 1.5em;
+    font-weight: 600;
+    font-family: "Bebas Neue", sans-serif;
+    color: rgb(255, 187, 0); /* Verde */
+    text-shadow: 0 0 7px rgba(255, 0, 255, 0.664);
+    
+}
+
+#levelTitle {
+    margin-left: 133px;
+    font-size: 1.5em;
+    font-weight: 600;
+    font-family: "Bebas Neue", sans-serif;
+    position: absolute;
+    top: 144%;
+    left: 0%;
+    color: rgb(255, 187, 0); /* Verde */
+    text-shadow: 0 0 7px rgba(255, 0, 255, 0.664);
+}
+
+#schoolProgress { /* barra de nivel del colegio*/
+    /* Align this container to the right side of the parent container */
+    position: absolute;
+    right: 30px;
+    width: 75%;
+    height: 10%;
+    top: 18%;
+}
+
+#levelProgress { /* barra de el nivel */
+    /* Align this container to the right side of the parent container */
+    position: absolute;
+    right: 30px;
+    top: 170%;
+    width: 75%;
+    height: 10%;
+    z-index: 1;
+}
+
+#levelProgBar {
+    position: absolute;
+    width: 100%;
+    z-index: 2;
+}
+
+#levelText {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0%;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: relative;
+    font-weight: 600;
+    font-size: 1em;
+}
+
+#statsContainer { /* container de los estats */ 
+    position: absolute;
+    width: 33.5%;
+    height: 40%;
+    left: 55%;
+    top: 45%;
+
+    /* Make the text align to the right side, make it bold and bigger */
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.0em;
+}
+
+.statList {
+    width: 80%;
+    height: 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: left;
+    /* Put it at the right of its parent container */
+    position: absolute;
+    right: 0;
+}
+
+/***** AQUI EMPIEZA LA LISTA DE STATS */ 
+
+#vmaxima {
+    position: absolute;
+    top: 1%;
+    left: 17%;
+    font-size: 1.5em;
+    /*font-weight: bold;*/
+    color: rgb(255, 255, 255);
+    text-shadow: 0 0 7px rgba(255, 0, 242);
+    font-family: "Bebas Neue", sans-serif;
+    z-index: 3;
+  }
+
+#SM {
+    position: absolute;
+    top: 11%;
+    left: 17%;
+    font-size: 1.5em;
+    /*font-weight: bold;*/
+    color: rgb(255, 255, 255);
+    text-shadow: 0 0 7px rgba(255, 0, 242);
+    font-family: "Bebas Neue", sans-serif;
+    z-index: 3;
+  }
+
+#EM {
+    position: absolute;
+    top: 21.5%;
+    left: 17%;
+    font-size: 1.5em;
+    /*font-weight: bold;*/
+    color: rgb(255, 255, 255);
+    text-shadow: 0 0 7px rgba(255, 0, 242);
+    font-family: "Bebas Neue", sans-serif;
+    z-index: 3;
+  }
+
+#PA {
+    position: absolute;
+    top: 32%;
+    left: 17%;
+    font-size: 1.5em;
+    /*font-weight: bold;*/
+    color: rgb(255, 255, 255);
+    text-shadow: 0 0 7px rgba(255, 0, 242);
+    font-family: "Bebas Neue", sans-serif;
+    z-index: 3;
+  }
+
+#CD {
+    position: absolute;
+    top: 42.2%;
+    left: 17%;
+    font-size: 1.5em;
+    /*font-weight: bold;*/
+    color: rgb(255, 255, 255);
+    text-shadow: 0 0 7px rgba(255, 0, 242);
+    font-family: "Bebas Neue", sans-serif;
+    z-index: 3;
+  }
+
+
+
+.btnContainer{
+    /* Make the button go to the left of the parent container and be the same height and width, but its height cant be bigger than its parent container */
+    position: absolute;
+    left: 0%;
+    top: 3%;
+    width: 5%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.upgradeStatBtn {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  text-align: center;
+  margin-right: -40px;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 3.5em;
+  color: rgb(255, 208, 0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; /* Requerido para :after */
+  z-index: 1;
+  transition: color 0.3s, background-color 0.3s, box-shadow 0.3s; 
+}
+
+.upgradeStatBtn:hover {
+    color: rgb(255, 0, 212);
+    text-shadow: 0 0 10px rgba(255, 0, 242, 0.582); /* Agrega una sombra al pasar el ratón por encima */
+   }
+    
+.upgradeStatBtn:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Estilos adicionales para el área clickable (opcional) */
+}
+
+.statsCtr {
+    width: 95%;
+    height: 100%;
+    right: 0%;
+    position: absolute;
+    display: flex;
+    justify-content: left;
+    align-items: left;
+    flex-direction: row;
+}
+
+.stat {
+    position: relative;
+    margin-left: 7%;
+    width: 12%;
+    height: 40%;
+    background-color: rgb(110, 110, 110);
+    top: 30%;
+    text-align: center;
+}
+
+#selectedPowers {
+    position: absolute;
+    width: 34%;
+    height: 12.5%;
+    left: 55%;
+    top: 71%;
+    z-index: 1002;
+}
+
+.powerRectangle {  
+  position: absolute;
+  width: 20%;
+  height: 100%;
+  /* Eliminar el color de fondo */
+  background-color: transparent;
+  text-align: center;
+  font-size: 0.8em;
+  background-image: url("https://cdn.discordapp.com/attachments/1206235161851731978/1218914082271400007/vacio.png?ex=66096533&is=65f6f033&hm=342dbd2f6059c9ffac85146bdd0e855747bdb5d776593fa73d4995e691ec9ac8&");
+  background-size: cover; /* Ajusta el tamaño de la imagen para cubrir el elemento */
+  background-position: center; /* Centra la imagen en el elemento */
+  background-repeat: no-repeat; /* Evita que la imagen se repita */
+}
+
+.powersList {
+    width: 50%;
+    height: 20%;
+    max-height: 30%;
+    background-color: rgba(0, 0, 0, 0.5);
+    position: relative;
+    display: flex; 
+    /*overflow-x: scroll; /* Habilitar el desplazamiento horizontal */
+    left: 2.5%;
+    border: 2px rgb(255, 196, 0);
+    box-shadow: 0 0 10px rgba(255, 196, 0, 0.63);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s; /* Agregamos una transición de 0.3 segundos */
+    z-index: 1001;
+}
+
+#activePowers {
+	position: relative;
+    top: 5%;
+
+}
+
+#pasivePowers {
+	margin-bottom: 10px;
+
+}
+
+#visualPowers {
+	position: relative;
+    top: -5%;
+
+}
+
+.powersList:hover {
+        border-color: rgb(234, 0, 255); /* Change border color to orange on hover */
+        box-shadow: 0 0 10px rgba(rgba(255, 0, 234, 0.596), 0.8); /* Change shadow color to orange on hover (with some transparency) */
+ }
+
+
+/*========================================================================================
+========================================== HUD  ==========================================
+========================================================================================*/
+#powersHUD {
+    height: 30%;
+    width: 20%;
+    background-color: rgba(0, 0, 0, 0);
+    position: inherit;
+    right: 5%;
+    top: 60%;
+}
+
+.powerHUD {
+    width: 35%; /* Ancho igual al 35% del contenedor */
+    height: 35%; /* Altura igual al 35% del contenedor */
+    background-color: transparent; /* Cambiamos el color de fondo a transparente */
+    position: absolute;
+    overflow: hidden;
+    background-image: url('https://cdn.discordapp.com/attachments/1206235161851731978/1218842496046727269/desactivado.png?ex=66092288&is=65f6ad88&hm=98d881299f0bcc63cb25b0be1a046a3a0a2b2565d4f021f6f718997e2009a81c&'); 
+    background-size: contain; /* Ajustamos el tamaño de la imagen para que se ajuste completamente */
+    background-position: center; /* Centramos la imagen */
+    background-repeat: no-repeat; /* Evitamos la repetición de la imagen */
+}
+
+.powerHUD2 {
+    width: 30%; 
+    height: 30%; 
+    background-color: transparent; /* Cambiamos el color de fondo a transparente */
+    position: absolute;
+    overflow: hidden;
+  background-image: url('https://cdn.discordapp.com/attachments/1206235161851731978/1218849256509800498/desactivado_esteticos.png?ex=660928d3&is=65f6b3d3&hm=0637a09b76397604e3803ab61ae24693a9cd4cb60e8cdb1e4928f4e6311bc931&');
+  background-size: cover; /* Utilizamos cover para ajustar la imagen al contenedor */
+  background-position: left; /* Ajustamos la posición de la imagen a la izquierda */
+  background-repeat: no-repeat;
+}
+
+.powerHudImg {
+    width: 100%;
+    height: 100%;
+    background-size: contain; /* Ajustamos el tamaño de la imagen para que se ajuste completamente */
+    background-position: center; /* Centramos la imagen */
+    background-repeat: no-repeat; /* Evitamos la repetición de la imagen */
+}
+
+.cooldown {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://cdn.discordapp.com/attachments/1206235161851731978/1218876524409651232/cooldow.png?ex=66094239&is=65f6cd39&hm=016f493a7a6977783d3bcd2e0a1a7353797bae7e27caf8fea5d7112019f4050b&");
+    background-position: center;
+    background-size: contain;
+    color: white;
+    font-style: bold;
+    font-size: 4em;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-repeat: no-repeat;
+    font-family: "Bebas Neue", sans-serif; /* Cambia "Arial" por el tipo de letra que desees */
+    text-shadow: 0 0 7px rgb(255, 0, 234);
+  }
+
+.w3fondo {
+	background-color: rgba(5, 5, 5, 0.61)
+    }
+
+.w3-barra {
+    background-color: rgba(25, 0, 255, 0.85);
+    }
+    
+#manaProgBarBackground {
+    position: absolute;
+    width: 95%;
+    height: 7.5%;
+    left: 2.5%;
+    bottom: 5%;
+    font-weight: 600;
+    font-size: 1.3em;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 1;
+}
+
+#manaProgBar {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0%;
+    background-color: rgb(255, 196, 0);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 2;
+    /* Add outer glow effect */
+    box-shadow: 0 0 7px rgba(255, 208, 0, 0.664);
+}
+
+#manaText {
+  position: relative;
+  z-index: 3; /* Capa adelante de todo */
+  font-family: "Bebas Neue", sans-serif; /* Cambia "Arial" por el tipo de letra que desees */
+  top: -2px; /* Mueve el elemento 10px hacia abajo desde su posición actual */
+  left: 0px; /* Mueve el elemento 20px hacia la derecha desde su posición actual */
+}
+
+#z-overlay {
+    position: absolute;
+    top: 43%;
+    left: 48%;
+    font-size: 2em;
+    /*font-weight: bold;*/
+    color: rgb(255, 255, 255);
+    text-shadow: 0 0 7px rgba(255, 0, 242);
+    font-family: "Bebas Neue", sans-serif;
+    z-index: 3;
+  }
+
+#letterE {
+    position: absolute;
+    top: 74%;
+    left: 34%;
+    font-size: 2em;
+    /*font-weight: bold;*/
+    color: rgb(255, 255, 255);
+    text-shadow: 0 0 7px rgba(255, 0, 242);
+    font-family: "Bebas Neue", sans-serif;
+    z-index: 3;
+  }
+
+#Ppasivo {
+    position: absolute;
+    top: 75%;
+    left: 56.5%;
+    font-size: 1.5em;
+    /*font-weight: bold;*/
+    color: rgb(255, 255, 255);
+    text-shadow: 0 0 7px rgba(255, 0, 242);
+    font-family: "Bebas Neue", sans-serif;
+    z-index: 3;
+  }

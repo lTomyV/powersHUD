@@ -112,8 +112,8 @@ Config.poderes = {
         type = "active",
         clase = "",
 
-        cooldown = 12,
-        energy = 10,
+        cooldown = 15,
+        energy = 20,
 
         icono = "superspeed.png",
         item = "power_super_speed"
